@@ -1,0 +1,13 @@
+## Source and functions explains
+## Contents
+
+### 1. DB Scheme
+### 2. Websocket explain
+### 3. Sign in and Sign up
+### 4. Friend list (main screen)
+### 5. Friend status/status message
+### 6. Image upload
+### 7. Block/Delete/Unblock/Revoke friend
+### 8. Friend search/Send a friend request/Accept and decline
+### 9. Receive a new message
+### 10. Chatting

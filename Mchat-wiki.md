@@ -1,7 +1,7 @@
 ## Source and functions explains
 ## Contents
 
-### 1. DB Scheme
+### 1. [DB Scheme](https://github.com/SoohyunRoh/mchat/wiki/DB-Scheme)
 ### 2. Websocket explain
 ### 3. Sign in and Sign up
 ### 4. Friend list (main screen)

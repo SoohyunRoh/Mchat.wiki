@@ -5,9 +5,9 @@
 ### 2. [Websocket explain](https://github.com/SoohyunRoh/mchat/wiki/Websocket-Explain)
 ### 3. [Sign in and Sign up](https://github.com/SoohyunRoh/mchat/wiki/Sign-in-and-Sign-up)
 ### 4. [Friend list (main screen)](https://github.com/SoohyunRoh/mchat/wiki/Friend-list-(main-screen))
-### 5. [Friend status/status message](https://github.com/SoohyunRoh/mchat/wiki/Friend-status-status-message)
+### 5. [Friend status/ status message](https://github.com/SoohyunRoh/mchat/wiki/Friend-status-status-message)
 ### 6. Image upload
-### 7. Block/Delete/Unblock/Revoke friend
-### 8. Friend search/Send a friend request/Accept and Decline
-### 9. Chatting/Receive a new message and send a message
+### 7. Block/ Delete/ Unblock/ Revoke friend
+### 8. Friend search/ Send a friend request/Accept and Decline
+### 9. Chatting/ Receive a new message and send a message
 ### append. [WebSocket Code table for mChat](https://github.com/SoohyunRoh/mchat/wiki/WebSocket-Code-table-for-mChat)

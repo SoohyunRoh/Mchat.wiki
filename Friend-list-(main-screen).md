@@ -151,9 +151,65 @@ ArrayList<HashMap> friendList = this.socketService.getSimpleFriendList(pid);
 ```
 
 You can see this code at getAllLogonFriend.<br>
-This method gets friend list that contains PID and friend's status only. (Exclude blocked and deleted friend.)<Br>
+This method gets friend list that contains PID and friend's status only.<Br>
 
+```java
+for(HashMap ifriend : friendList){
+	...
+	if(pidSet.containsKey(fPid) && !relation.equals("9")){
+		...
+		if(relation.equals("1")){
+			...
+			sendJSONMessageToSession(fPid, tempSend);
+			...
+		...
+		}
+	}
+}
+```
 
+This loop iterates frieldList and search a friend at pidSet.
 
+## Front (Receive data)
+When server send B01 and C01 to the client, client process that data as you can see at below code.<Br>
+<Br>
+
+[controller.js](https://github.com/SoohyunRoh/mchat/blob/master/webapp/WEB-INF/views/js/controller.js)
+```javascript
+socket.onmessage(function(event) {
+	var data = JSON.parse(event.data);
+	var code = data.CODE;
+	...
+	...
+	} else if(code == "B01") {	//Friend logon
+		$scope.sockProcFriendLogon(data.PID);
+		var idx = $scope.chatStorage.friendList.findIndex(function(item){
+			return item.pid == data.PID;
+		});
+		
+		if(idx > -1){
+			var name = $scope.chatStorage.friendList[idx].name;
+			Materialize.toast(name + ' has been login', 4000, 'green');
+		}
+	} 
+	...
+}
+...
+$scope.sockProcFriendLogon = function(fPid){
+	var idx = $scope.chatStorage.friendList.findIndex(function(item){
+		return item.pid == fPid;
+	});
+	if(idx > -1){
+		$scope.chatStorage.friendList[idx].online = true;
+	}
+}
+```
+
+1. get a WebSocket event message and parse to JSON.
+2. if 'CODE' in the message is 'B01', get a friend PIDs.
+3. Call sockProcFriendLogon.<br>
+	3-1. Find PIDs from event message in the $scope.chatStorage.friendList.<br>
+	3-2. If found it, change that friend's status to online<br>
+4. Show materialize toast. (Top screen message)
 
 

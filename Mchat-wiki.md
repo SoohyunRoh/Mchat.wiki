@@ -2,7 +2,7 @@
 ## Contents
 
 ### 1. [DB Scheme](https://github.com/SoohyunRoh/mchat/wiki/DB-Scheme)
-### 2. Websocket explain
+### 2. [Websocket explain](https://github.com/SoohyunRoh/mchat/wiki/Websocket-Explain)
 ### 3. Sign in and Sign up
 ### 4. Friend list (main screen)
 ### 5. Friend status/status message

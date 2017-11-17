@@ -33,12 +33,10 @@ And create java class at class path at "wsHandler" bean.
 [See source file](https://github.com/SoohyunRoh/mchat/blob/master/java/com/project/myapp/websocket/SocketHandler.java)
 
 <Br>
-This class have some overrides method from parents class TextWebSocketHandler.
+This class have some overrides methods from parents class TextWebSocketHandler.
 <br><br>
 
-__without access modifier, return type and throw exception__
 ```
-
 afterConnectionClosed(WebSocketSession session, CloseStatus status)
 afterConnectionEstablished(WebSocketSession session)
 handleMessage(WebSocketSession session, WebSocketMessage<?> message)
@@ -61,3 +59,27 @@ pidSet is NavigableMap that implements TreeMap. This Map can search session by p
 
 If user send message to server, websocket listener catch that and process message at handleMessage method.
 This method analysis message that consist of JSON.
+
+Other methods what throws SQLException call socketService. 
+socketServiceImplement.java implements socketService and that calls MyBatis Elements that mapped with XML SQL document.
+
+If user send message to friend, that message have to be inserted CHAT_HISTORY table.
+After that, message send to friend session. The pidSet, NavigableMap, contains friend session if friend log on. 
+
+```
+if(pidSet.containsKey(fpid)){
+	String chatSeq = this.socketService.insertChatMessage(query);
+	tempSend.put("CODE", "B20");	//Send chat message to friend
+	tempSend.put("FPID", pid);
+	tempSend.put("MESSAGE", message);
+	tempSend.put("CHATSEQ", chatSeq);
+	sendJSONMessageToSession(fpid, tempSend);
+} else {
+	tempSend.put("CODE", "E01");	//Friend has been log off
+	tempSend.put("FPID", fpid);
+	sendJSONMessageToSession(pid, tempSend);
+}
+```
+
+* NavigableMap based on balanced tree (especially, red-black tree)
+

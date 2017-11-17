@@ -6,7 +6,7 @@ Make for this screen, the app needs several works below.<br>
 1. Get user information from query through LoginController: User detail information, friend list that contains friend's detail information
 2. If friend list is not empty, get login status of friends through WebSocket handler.
 3. Send login status to the user and send FRIEND LOGIN MESSAGE to user's friend if they are not blocked by the user.
-If user login success, friends will see this screen. (Or user can see it when their friend log in)
+If user login success, friends will see this screen. (Or user can see it when their friend log in)<br>
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-loginMessageFriend.jpg" width="400px" /><br>
 <br><br>
 

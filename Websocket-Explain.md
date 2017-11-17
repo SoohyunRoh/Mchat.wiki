@@ -30,11 +30,11 @@ Also, I create beans at servlet-context.xml for deploy websocket handler<Br>
 
 And create java class at class path at "wsHandler" bean.
 
-[See source file](https://github.com/SoohyunRoh/mchat/blob/master/java/com/project/myapp/websocket/SocketHandler.java)
+<br>
 
-<Br>
+### [SocketHandler.java](https://github.com/SoohyunRoh/mchat/blob/master/java/com/project/myapp/websocket/SocketHandler.java)
+
 This class have some overrides methods from parents class TextWebSocketHandler.
-<br><br>
 
 ```
 afterConnectionClosed(WebSocketSession session, CloseStatus status)
@@ -83,3 +83,55 @@ if(pidSet.containsKey(fpid)){
 
 * NavigableMap based on balanced tree (especially, red-black tree)
 
+
+<br>
+<br>
+
+### [controller.js](https://github.com/SoohyunRoh/mchat/blob/master/webapp/WEB-INF/views/js/controller.js)
+AgularJS factory for websocket.<br>
+Partially, I referenced it from one of StackoverFlow article. 
+
+```
+app.factory('socket', function(){
+	var stack = [];
+	var onmessageDefer;
+	
+	//WebSocket Uri on Amazon AWS instance
+	//var wsUri = "ws://mychat.us-east-2.elasticbeanstalk.com/websocket/ws.do";
+	
+	//Localhost
+	var wsUri = "ws://localhost:8080/myapp/websocket/ws.do";
+	
+	var socket = {
+		ws: new WebSocket(wsUri),
+		send: function(data){
+			data = JSON.stringify(data);
+			if(socket.ws.readyState == 1){
+				socket.ws.send(data);
+			} else {
+				stack.push(data);
+			}
+		},
+		onmessage: function(callback){
+			if(socket.ws.readyState == 1){
+				socket.ws.onmessage = callback;
+			} else {
+				onmessageDefer = callback;
+			}
+		}
+	};
+	socket.ws.onopen = function(event){
+		for(i in stack){
+			socket.ws.send(stack[i]);
+		}
+		stack = [];
+		if(onmessageDefer){
+			socket.ws.onmessage = onmessageDefer;
+			onmessageDefer = null;
+		}
+	};
+	return socket;
+});
+```
+
+Other javascript function will introduced by other articles.

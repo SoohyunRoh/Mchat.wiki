@@ -8,7 +8,7 @@
 ### 5. [Friend status/status message](https://github.com/SoohyunRoh/mchat/wiki/Friend-status-status-message)
 ### 6. Image upload
 ### 7. Block/Delete/Unblock/Revoke friend
-### 8. Friend search/Send a friend request/Accept and decline
+### 8. Friend search/Send a friend request/Accept and Decline
 ### 9. Receive a new message
 ### 10. Chatting
 ### append. [WebSocket Code table for mChat](https://github.com/SoohyunRoh/mchat/wiki/WebSocket-Code-table-for-mChat)

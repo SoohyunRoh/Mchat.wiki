@@ -91,7 +91,7 @@ if(pidSet.containsKey(fpid)){
 AgularJS factory for websocket.<br>
 Partially, I referenced it from one of StackoverFlow article. 
 
-```
+```javascript
 app.factory('socket', function(){
 	var stack = [];
 	var onmessageDefer;

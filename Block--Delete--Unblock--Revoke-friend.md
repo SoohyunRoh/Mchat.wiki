@@ -25,7 +25,7 @@ If user revokes a deleted friend, that friend will appear on friend list, but th
 		F.RELATION = #{relation}
 	WHERE	F.PID = #{pid}
 	AND		F.FPID = #{fpid}
-	</update>
+</update>
 ```
 
 SocketHandler calls this SQL query whatever the previous relationship.<br>
@@ -52,10 +52,10 @@ Exceptionally, revoke process needs to get friend information because the user d
 							WHERE	IIP.PID = IP.PID
 					 )
 		) PORTRAIT_FILE
-		FROM	FRIEND F JOIN USER U ON F.FPID = U.PID
-		WHERE	F.PID = #{pid}
-		AND		F.FPID = #{fpid}
-	</select>
+	FROM	FRIEND F JOIN USER U ON F.FPID = U.PID
+	WHERE	F.PID = #{pid}
+	AND		F.FPID = #{fpid}
+</select>
 ```
 
 This is 'C02' WebSocket code.

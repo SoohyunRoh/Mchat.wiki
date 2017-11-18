@@ -58,4 +58,4 @@ Exceptionally, revoke process needs to get friend information because the user d
 </select>
 ```
 
-This is 'C02' WebSocket code.
+This query is what 'C02' WebSocket code needs.

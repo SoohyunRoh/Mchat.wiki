@@ -36,7 +36,7 @@ And create java class at class path at "wsHandler" bean.
 
 This class have some overrides methods from parents class TextWebSocketHandler.
 
-```
+```java
 afterConnectionClosed(WebSocketSession session, CloseStatus status)
 afterConnectionEstablished(WebSocketSession session)
 handleMessage(WebSocketSession session, WebSocketMessage<?> message)
@@ -47,7 +47,7 @@ afterPropertiesSet()
  
 I did put a code below as private member variable.
 
-```
+```java
 private HashMap<WebSocketSession, String> sessionSet = new HashMap<WebSocketSession, String>();
 private NavigableMap<String, WebSocketSession> pidSet = new TreeMap<String, WebSocketSession>();
 	
@@ -57,16 +57,16 @@ sessionSet for regist session. It can search user id by session<br>
 pidSet is NavigableMap that implements TreeMap. This Map can search session by pid.<Br>
 <Br>
 
-If user send message to server, websocket listener catch that and process message at handleMessage method.
+If the user sends a message to the server, WebSocket listener catch that and process message at handleMessage method.
 This method analysis message that consist of JSON.
 
-Other methods what throws SQLException call socketService. 
-socketServiceImplement.java implements socketService and that calls MyBatis Elements that mapped with XML SQL document.
+Other methods what throws SQLException call SocketService. 
+socketServiceImplement.java implements SocketService and that calls MyBatis Elements that mapped with XML SQL document.
 
-If user send message to friend, that message have to be inserted CHAT_HISTORY table.
-After that, message send to friend session. The pidSet, NavigableMap, contains friend session if friend log on. 
+If the user sends message to a friend, that message has to be inserted CHAT_HISTORY table.
+After that, message sends to friend session. The pidSet, NavigableMap, contains friend session if friend log on. 
 
-```
+```java
 if(pidSet.containsKey(fpid)){
 	String chatSeq = this.socketService.insertChatMessage(query);
 	tempSend.put("CODE", "B20");	//Send chat message to friend
@@ -134,4 +134,4 @@ app.factory('socket', function(){
 });
 ```
 
-Other javascript function will introduced by other articles.
+Other javascript function will be introduced by other articles.

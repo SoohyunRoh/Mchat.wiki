@@ -5,7 +5,7 @@
 ### 2. [Websocket explain](https://github.com/SoohyunRoh/mchat/wiki/Websocket-Explain)
 ### 3. [Sign in and Sign up](https://github.com/SoohyunRoh/mchat/wiki/Sign-in-and-Sign-up)
 ### 4. [Friend list (main screen)](https://github.com/SoohyunRoh/mchat/wiki/Friend-list-(main-screen))
-### 5. [Friend status and status message](https://github.com/SoohyunRoh/mchat/wiki/Friend-status-status-message)
+### 5. [Friend status and status message](https://github.com/SoohyunRoh/Mchat/wiki/Friend-status-and-status-message)
 ### 6. [Image upload](https://github.com/SoohyunRoh/mchat/wiki/Image-upload)
 ### 7. [Block,  Delete,  Unblock, and  Revoke a friend](https://github.com/SoohyunRoh/Mchat/wiki/Block,--Delete,--Unblock,-and--Revoke-a-friend)
 ### 8. [Friend search,  Send a friend request,  Accept and Decline](https://github.com/SoohyunRoh/mchat/wiki/Friend-search--Send-a-friend-request--Accept-and-Decline)

@@ -161,4 +161,11 @@ $scope.searchFriend = function(pageStartNumber, targetNumber){
 4. Query get a set of rows.
 
 ## Send friend request
---Prepairing...
+
+If the user sends the friend request to another user on search result page, the other user can see below screen.
+
+<img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-addFriendRequest.jpg" width="400px" /><BR>
+
+If this user clicks 'v' button, two users can see each other on the friend list. <br>
+If click 'x' button, the user who sent this request doesn't know that the request is rejected. <br>
+Receiving, Sending a friend request, getting user information and accept or decline processes are similar to other processes. Send WebSocket request, insert or update DB, and send to another user.

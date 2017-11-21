@@ -9,5 +9,5 @@
 ### 6. [Image upload](https://github.com/SoohyunRoh/mchat/wiki/Image-upload)
 ### 7. [Block/ Delete/ Unblock/ Revoke friend](https://github.com/SoohyunRoh/mchat/wiki/Block--Delete--Unblock--Revoke-friend)
 ### 8. [Friend search/ Send a friend request/ Accept and Decline](https://github.com/SoohyunRoh/mchat/wiki/Friend-search--Send-a-friend-request--Accept-and-Decline)
-### 9. Chatting/ Receive a new message and send a message
+### 9. [Chatting/ Receive a new message and send a message](https://github.com/SoohyunRoh/mchat/wiki/Chatting--Receive-a-new-message-and-send-a-message)
 ### append. [WebSocket Code table for mChat](https://github.com/SoohyunRoh/mchat/wiki/WebSocket-Code-table-for-mChat)

@@ -1,14 +1,14 @@
-For add a friend, a user needs to search friend. So, This app provides a search function.
+For add a friend, a user first needs to search for the friend. So, This app provides a search function.
 
 ## Friend Search Modal
 
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-searchResult.jpg" width="400px" /><BR>
 User can input a keyword for name, identifier 4 digit number or email address.<br>
-And, they can find result include person who aleady get their add friend request for cancel that request.<br>
-In this screen shot, (x) icon meaning that.
+And, they can find results including people who already have received their add friend request, and can cancel that request.<br>
+In this screen shot, (x) icon shows that function.
 
 ## Paging
-For a paging about a search result, DB result divided by a number of rows per one page.
+For displaying results of a search, DB result is divided by a number of rows per page.
 
 [search.xml](https://github.com/SoohyunRoh/mchat/blob/master/resources/mapper/search.xml)
 
@@ -47,12 +47,12 @@ For a paging about a search result, DB result divided by a number of rows per on
         	) IR 
         WHERE	IR.STATUS != 2
         ORDER BY IR.NAME, IR.FDIGIT
-        LIMIT	#{start}, 5
+        LIMIT	#{start}, 5    <!-- Number of rows per page -->
 	</select>
 ```
 
 This query gets search conditions and a start page number.<Br>
-Start page number calculated at SeachController.<br>
+Start page number is calculated at SeachController.<br>
 
 [SearchController.java](https://github.com/SoohyunRoh/mchat/blob/master/java/com/project/myapp/controller/SearchController.java)
 
@@ -157,15 +157,15 @@ $scope.searchFriend = function(pageStartNumber, targetNumber){
 
 1. Calculating targetNumber at $scope.move function.
 2. Send request with targetNumber and keyword to SearchController.
-3. SearchController analysis the request and assemble query.
-4. Query get a set of rows.
+3. SearchController analyses the request and assembles query.
+4. Query returns a set of rows.
 
 ## Send friend request
 
-If the user sends the friend request to another user on search result page, the other user can see below screen.
+If the user sends a friend request to another user on search results page, the other user can see the below screen.
 
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-addFriendRequest.jpg" width="400px" /><BR>
 
 If this user clicks 'v' button, two users can see each other on the friend list. <br>
-If click 'x' button, the user who sent this request doesn't know that the request is rejected. <br>
+If the user clicks 'x' button, the user who sent this request doesn't know that the request is rejected. <br>
 Receiving, Sending a friend request, getting user information and accept or decline processes are similar to other processes. Send WebSocket request, insert or update DB, and send to another user.

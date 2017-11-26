@@ -1,5 +1,5 @@
-If user change status or status message, their On-line friends have to know that immediately. Also, off-line friends have to know it when they have log-on. So, the app should insert status and status message into DB and send it to their friends.<br>
-The process is almost same with login/logout.
+If user changes their status or status message, their On-line friends have to know that immediately. Also, off-line friends have to see it when they log-in. So, the app should insert status and status message into the DB and sends it to their friends.<br>
+The process is similar with login/logout.
 
 [main.jsp](https://github.com/SoohyunRoh/mchat/blob/master/webapp/WEB-INF/views/main.jsp)
 
@@ -66,9 +66,9 @@ $scope.sockProcFriendStatusChange = function (fPid, status){
 ```
 
 
-Change status and the status message is almost same. So, I explain one of that, status.<Br>
-1. User change their status
-2. call Angular function in scope, changeUserStatus()
+Changing status and changing the status message is almost the same. So, I will explain one of them, status.<Br>
+1. User changes their status
+2. call Angular function in $scope, changeUserStatus()
 3. send socket message to SocketHandler
 4. SocketHandler receives a message and calls changeUserStatus.
 5. Update user status in DB, and send user status to online friends.

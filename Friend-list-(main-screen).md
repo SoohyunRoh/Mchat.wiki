@@ -1,12 +1,13 @@
-When user input valid user information, screen show left.<Br>
-Both left and right screen are user's screen. and both user are friend each other.<Br>
+When user inputs valid user information, screen shows the picture on the left.<Br>
+Both left and right screens are user's screens, and both users are friends with each other.<Br>
+
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-makeFriendRelation.jpg" width="800px" /><br>
 
-Make for this screen, the app needs several works below.<br>
+To accomplish this process, the app needs several steps below.<br>
 1. Get user information from query through LoginController: User detail information, friend list that contains friend's detail information
 2. If friend list is not empty, get login status of friends through WebSocket handler.
-3. Send login status to the user and send FRIEND LOGIN MESSAGE to user's friend if they are not blocked by the user.
-If user login success, friends will see this screen. (Or user can see it when their friend log in)<br>
+3. Send login status to the user and send **FRIEND LOGIN MESSAGE** to user's friend if they are not blocked by the user.
+If user login success, friends will see this screen. (Or user can see it when their friend logs in)<br>
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-loginMessageFriend.jpg" width="400px" /><br>
 <br><br>
 
@@ -72,8 +73,8 @@ var data = {
 socket.send(data);
 ```
 
-Almost data was set completed. But DB Table doesn't know which friend is online or offline.<BR>
-(Of course, if I put user's login information to DB, controller can get friend's all information from DB)<BR>
+Data setting was almost completed. But DB Table doesn't know which friend is online or offline.<BR>
+(Of course, if I put user's login information to DB, controller can get friend's detailed information from DB)<BR>
 
 ### WebSocket
 [SocketHandler.java](https://github.com/SoohyunRoh/mchat/blob/master/java/com/project/myapp/websocket/SocketHandler.java)
@@ -142,7 +143,7 @@ public class SocketHandler extends TextWebSocketHandler implements InitializingB
 ```
 
 As you can see, this process send 2 messages, 'C01' and 'B01'.<br>
-So, I attach a WebSocket code table what I designed for this app.<br>
+So, I attached a WebSocket code table that I designed for this app.<br>
 See [here](https://github.com/SoohyunRoh/mchat/wiki/WebSocket-Code-table-for-mChat)
 <br>
 
@@ -168,10 +169,10 @@ for(HashMap ifriend : friendList){
 }
 ```
 
-This loop iterates frieldList and search a friend at pidSet.
+This loop iterates frieldList and searches a friend at pidSet.
 
 ## Front (Receive data)
-When server send B01 and C01 to the client, client process that data as you can see at below code.<Br>
+When server send B01 and C01 to the client, client processes that data as you can see from the below code.<Br>
 <Br>
 
 [controller.js](https://github.com/SoohyunRoh/mchat/blob/master/webapp/WEB-INF/views/js/controller.js)
@@ -206,10 +207,10 @@ $scope.sockProcFriendLogon = function(fPid){
 ```
 
 1. get a WebSocket event message and parse to JSON.
-2. if 'CODE' in the message is 'B01', get a friend PIDs.
+2. if 'CODE' in the message is 'B01', get friend PIDs.
 3. Call sockProcFriendLogon.<br>
 	3-1. Find PIDs from event message in the $scope.chatStorage.friendList.<br>
-	3-2. If found it, change that friend's status to online<br>
+	3-2. If found, change that friend's status to online<br>
 4. Show materialize toast. (Top screen message)
 
 

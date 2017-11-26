@@ -1,4 +1,4 @@
-This app needs user because each user needs to be identified.<br>
+This app needs user accounts because each user needs to be identified.<br>
 So, I made screens to log in, sign up, email verifying and log out.<Br>
 
 ## Sign in<br>
@@ -9,8 +9,8 @@ So, I made screens to log in, sign up, email verifying and log out.<Br>
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-loginModal.jpg" width="300px" />
 </TD>
 <TD>
-Login screen ask email and password, and optionaly nickname. <Br>
-If user input nickname and click sign up botton, app send verify number to email where user did input.<br><br>
+Login screen asks for email and password, and optionally a nickname. <Br>
+If user inputs nickname and clicks the sign up button, the app sends a verification number to the user's email.<br><br>
 </TD>
 </TR>
 </table>
@@ -131,7 +131,7 @@ public class LoginServiceImplement implements LoginService {
 ```
 
 <br>
-And selectOne at SqlSession find loginRequest query at login namespace<Br>
+And selectOne at SqlSession finds loginRequest query at login namespace<Br>
 [context-mapper.xml](https://github.com/SoohyunRoh/mchat/blob/master/resources/config/spring/context-mapper.xml)<br>
 
 Below code means "you can find query file (*.xml) under any name folder (/**) under mapper folder (/mapper)"<br>
@@ -154,7 +154,7 @@ Below code means "you can find query file (*.xml) under any name folder (/**) un
 		WHERE	U.EMAIL = #{email}
 		AND	CAST(aes_decrypt(unhex(U.PASSWORD), md5('54263')) AS CHAR) = #{password}
 	</select>
-	<!-- MyBatis query. It use OGNL Expression -->
+	<!-- MyBatis query. It uses OGNL Expression -->
 ```
 <br><br>
 
@@ -166,13 +166,13 @@ Below code means "you can find query file (*.xml) under any name folder (/**) un
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-signUp.jpg" width="300px">
 </td>
 <td>
-User click sign in button with new nickname, app shows this screen before send verify email.<bR>
+User clicks sign up button with a new nickname, app shows this screen before sending the verification email.<bR>
 I'm going to explain how to send email only.
 </td>
 </tr>
 </TABLE>
 
-The controller creates 4 digit number and calls query for insert verify number to VERIFY TABLE.
+The controller creates 4 digit number and calls query to insert verification number to VERIFY TABLE.
 
 ```java
 //CREATE RANDOM NUMBER -> VERTIFY NUMBER
@@ -237,7 +237,7 @@ public boolean mailSender(String mailAddress, String digit) throws AddressExcept
 }
 ```
 
-You can this email, if it works.<BR>
+If you can see this email, it works.<BR>
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-vertificationMail.jpg" width="300px" />
-<br>Finally app issues User account and returns PID (user primary key), and enter to main screen.<br>
+<br>Finally, the app issues the user account and returns the PID (user primary key), and moves to main screen.<br>
 See the next article.

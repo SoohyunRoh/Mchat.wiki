@@ -107,17 +107,17 @@ Load file data into Upload object and send it to the server.
 ```
 
 UploadController has only one method that receives file object and PID.<BR>
-It throws JSON, IO, and Format what I created Exception.<Br>
+It throws JSON, IO, and FormatException, which I created.<Br>
 
 ```java
 cmf.transferTo(realFile);
 socketService.insertPortrait(query);
 ```
 
-This line does actually send the file to the server.<br>
-And insert filename(PID + CREATE TIME) and extension name to DB.<BR>
+This line sends the file to the server.<br>
+And it inserts the filename(PID + CREATE TIME) and extension name to DB.<BR>
 <Br>
-If change portrait success, the client send socket message to the server. <br>
-This process is almost same with change status.
+If change portrait is successful, the client sends socket messages to the server. <br>
+This process is almost same as change status.
 
 

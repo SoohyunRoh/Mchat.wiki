@@ -1,10 +1,10 @@
 ## Receive a new message - 'New' icon
 
-When a user sends a message to the online friend, the friend should be informed even if he didn't focus on chatting tab.<br>
+When a user sends a message to the online friend, the friend should be informed even if he isn't focused on chatting tab.<br>
 I made several scenarios.<br>
 First condition: It depends on which tab activated.<Br>
-Second condition: Who sent a message.<Br>
-So, I compounded these condition and show a 'new' icon or 'red dot'.<Br>
+Second condition: Who sent the message.<Br>
+So, I compounded these condition to show a 'new' icon or 'red dot'.<Br>
 <br>
 * 'New' on the chat list tab.<br>
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-newChatList.jpg" width="400px"><Br>
@@ -13,7 +13,7 @@ So, I compounded these condition and show a 'new' icon or 'red dot'.<Br>
 * 'Red dot' on the chat list tab.(Left user sent a message to the right user.)<br>
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-sendChatAndRedDotOnFriend.jpg" width="400px"><br>
 <br>
-And below code shows the variable what I made for handle new message.<Br>
+And below code shows the variable that I made for handling new messages.<Br>
 
 [controller.js](https://github.com/SoohyunRoh/mchat/blob/master/webapp/WEB-INF/views/js/controller.js)<br>
 
@@ -58,7 +58,7 @@ $scope.sockProcGetChatMessage = function(data){
 
 ----------------------------
 
-This is the code for adding new message to the chatting board.
+This is the code for adding new messages to the chatting board.
 
 ```javascript
 $scope.chatStorage.friendList[idx].message.push(newMessage);
@@ -103,7 +103,7 @@ Filter
 
 ## Send a message
 
-Sending and receiving a message is working on the WebSocket. And this process is similar to other process using WebSocket.
+Sending and receiving a message utilizes the WebSocket. And this process is similar to other process using WebSocket.
 1. Send a message through the WebSocket. (user->server)
 2. Insert the message into the CHAT_HISTORY table.
 3. Send a message through the WebSocket. (server->friend)
@@ -111,7 +111,7 @@ Sending and receiving a message is working on the WebSocket. And this process is
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-chating.jpg" width="400px"><Br>
 <br>
 
-I want to focus on the CHAT_HISTORY table because WebSocket transferring was dealing with other articles repeatedly.
+I want to focus on the CHAT_HISTORY table because WebSocket transferring was referred to in other articles repeatedly.
 
 [socketSupport.xml](https://github.com/SoohyunRoh/mchat/blob/master/resources/mapper/socketSupport.xml)
 ```XML
@@ -137,9 +137,9 @@ When user 101 and user 102 makes chatting room 900, and 101 said 'hi' to 102, th
 "Insert into CHAT_HISTORY VALUES (null, 900, 101, 'hi', 'Y', now())."<br>
 Which mean is "Sender is 101. 101 sent 'hi' to room '900' now."<br>
 <br>
-Last XML object 'selectKey' is getting the last chatSeq from  CHAT_HISTORY.<br>
+Last XML object 'selectKey' gets the last chatSeq from CHAT_HISTORY.<br>
 It is necessary for marking 'READ'.<Br>
-Finally, HashMap what passed to this query took 'chatSeq' and returned to SocketServiceImplement.<br>
+Finally, retrieve the 'chatSeq' property in HashMap from the query that was passed and return the value to SocketServiceImplement.<br>
 
 [SocketServiceImplement.java](https://github.com/SoohyunRoh/mchat/blob/master/java/com/project/myapp/serviceImplement/SocketServiceImplement.java)
 

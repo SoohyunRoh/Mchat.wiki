@@ -1,8 +1,8 @@
 ## Websocket in this app
 
 
-This app use websocket for communicate with server and client. <br>
-I use maven for build the project, so I added dependency at pom.xml for using websocket.<Br>
+This app uses websockets for communicating with the server and client. <br>
+I used Maven to build the project, so I added dependency at pom.xml for using websockets.<Br>
 
 <Br>
 
@@ -17,7 +17,7 @@ I use maven for build the project, so I added dependency at pom.xml for using we
 ```
 
 <BR>
-Also, I create beans at servlet-context.xml for deploy websocket handler<Br>
+Also, I created beans at servlet-context.xml for deploying a websocket handler<Br>
 
 ### [servlet-context.xml](https://github.com/SoohyunRoh/mchat/blob/master/webapp/WEB-INF/spring/appServlet/servlet-context.xml)
 
@@ -28,13 +28,13 @@ Also, I create beans at servlet-context.xml for deploy websocket handler<Br>
 <beans:bean id="wsHandler" class="com.project.myapp.websocket.SocketHandler"/>
 ```
 
-And create java class at class path at "wsHandler" bean.
+And create a java class at class path at "wsHandler" bean.
 
 <br>
 
 ### [SocketHandler.java](https://github.com/SoohyunRoh/mchat/blob/master/java/com/project/myapp/websocket/SocketHandler.java)
 
-This class have some overrides methods from parents class TextWebSocketHandler.
+This class contains some override methods from parents class TextWebSocketHandler.
 
 ```java
 afterConnectionClosed(WebSocketSession session, CloseStatus status)
@@ -45,7 +45,7 @@ supportsPartialMessages()
 afterPropertiesSet()
 ```
  
-I did put a code below as private member variable.
+I included the code below as private member variables.
 
 ```java
 private HashMap<WebSocketSession, String> sessionSet = new HashMap<WebSocketSession, String>();
@@ -53,18 +53,18 @@ private NavigableMap<String, WebSocketSession> pidSet = new TreeMap<String, WebS
 	
 ```
 
-sessionSet for regist session. It can search user id by session<br>
-pidSet is NavigableMap that implements TreeMap. This Map can search session by pid.<Br>
+sessionSet for regist session. It can search user ID's by session<br>
+pidSet is NavigableMap that implements TreeMap. This Map can search sessions by pid.<Br>
 <Br>
 
-If the user sends a message to the server, WebSocket listener catch that and process message at handleMessage method.
-This method analysis message that consist of JSON.
+If the user sends a message to the server, WebSocket listener catches that and processes the message at handleMessage method.
+This method analyses messages that consist of JSON.
 
 Other methods what throws SQLException call SocketService. 
-socketServiceImplement.java implements SocketService and that calls MyBatis Elements that mapped with XML SQL document.
+socketServiceImplement.java implements SocketService and that calls MyBatis Elements that are mapped with XML SQL document.
 
-If the user sends message to a friend, that message has to be inserted CHAT_HISTORY table.
-After that, message sends to friend session. The pidSet, NavigableMap, contains friend session if friend log on. 
+If the user sends a message to a friend, that message has to be inserted into the CHAT_HISTORY table.
+After that, message is sent to the friend's session. The pidSet, NavigableMap, contains friend session if the friend is logged on. 
 
 ```java
 if(pidSet.containsKey(fpid)){
@@ -134,4 +134,4 @@ app.factory('socket', function(){
 });
 ```
 
-Other javascript function will be introduced by other articles.
+Other javascript functions will be introduced by other articles.

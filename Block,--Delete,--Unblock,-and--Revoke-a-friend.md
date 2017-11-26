@@ -3,11 +3,11 @@ Block, delete, unblock and revoke function uses the same method in SocketHandler
 User can block, unblock and remove their friend on this menu.<Br>
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-friendOptions.jpg" width="400px" /><Br>
 <br>
-Left user block right user. Right user doesn't know left user's online status.<br>
-And left user can't start chatting with the user who blocks by themselves.<br>
+Left user blocked right user. Right user doesn't know left user's online status.<br>
+And left user can't start a chat with a user that they blocked.<br>
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-blockFriend.jpg" width="800px" /><Br>
 <br>
-If user remove a friend, app shows this modal<br>
+If user removes a friend, app shows this modal<br>
 <img src="https://github.com/SoohyunRoh/mchat/blob/master/screenshot/local-removeFriend.jpg" width="400px" /><Br>
 <br>
 After that, user can find who deleted friends on this modal.<br>
@@ -28,11 +28,11 @@ If user revokes a deleted friend, that friend will appear on friend list, but th
 </update>
 ```
 
-SocketHandler calls this SQL query whatever the previous relationship.<br>
+SocketHandler calls this SQL query regardless of the previous relationship.<br>
 relations 1: Normal, 2: Block, 9: Delete.<br>
-So. Changing relation to 2 is block or revoke. 1 is UnBlock. And changing to 9 is deleted.<br>
+So. Changing relation to 2 is block or revoke. 1 is UnBlock. And changing to 9 is delete.<br>
 <br>
-Exceptionally, revoke process needs to get friend information because the user doesn't have deleted user's information.<BR>
+Exceptionally, revoke process needs to get friend information because the user doesn't have the deleted user's information.<BR>
 
 ```XML
 <select id="getSingleFriendInfo" parameterType="HashMap" resultMap="resultSingleFriendInfo">
